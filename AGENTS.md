@@ -30,6 +30,7 @@ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64 ANDROID_SDK_ROOT=/opt/androi
 ### Gotchas
 
 - The `gradle/` wrapper directory and `local.properties` are both gitignored, so they must be recreated on each fresh VM. The update script handles this.
-- Instrumented tests (`connectedAndroidTest`) require an Android emulator or device, which is not available in this headless Cloud environment. Only unit tests can be run.
+- The Android emulator can run without KVM using `-accel off -no-window -gpu swiftshader_indirect`, but it is extremely slow (~4-5 min boot). Use `adb wait-for-device` then poll `sys.boot_completed` and wait for `pm list packages` to succeed before installing APKs.
+- The emulator's software-emulated network may fail to reach external APIs. The app will show "No internet connection" in that case — this is expected and not a code issue.
 - Build warnings about deprecated `BaseVariant.getApplicationIdTextResource` and XML namespace mappings are expected and harmless.
 - The app fetches data from `https://www.breakingbadapi.com/api/` — unit tests use `MockWebServer` instead, so no network access is needed for testing.
